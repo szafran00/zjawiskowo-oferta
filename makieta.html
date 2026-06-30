@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ZJAWISKOWO — makieta strony (3 style)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.31.0/tabler-icons.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #e9e6df; font-family: 'Montserrat', sans-serif; }
+
+  .switcher { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 12px 18px; background: #ffffff; border-bottom: 1px solid #e3e0d8; }
+  .switcher .lab { font-size: 13px; color: #6b6b6b; letter-spacing: .02em; }
+  .switcher button { font-family: 'Montserrat', sans-serif; font-size: 13px; cursor: pointer; padding: 8px 16px;
+    border-radius: 999px; border: 1px solid #d8d4cc; background: #faf9f6; color: #3a3a3a; transition: all .15s; }
+  .switcher button:hover { border-color: #b8b3a8; }
+  .switcher button.active { background: #1d1a17; color: #fff; border-color: #1d1a17; }
+  .switcher .spacer { flex: 1; }
+  .switcher .note { font-size: 12px; color: #9a958b; }
+
+  .site { --bg:#f7f2ea; --surface:#fff; --text:#2a2521; --muted:#7a6f63; --accent:#b8924f; --accent-dark:#8a6a33;
+    --hero-bg:#1d1a17; --hero-text:#f3ead9; --line:#e7ddcd; --font-head:'Playfair Display',serif; --font-body:'Montserrat',sans-serif; --radius:4px;
+    background: var(--bg); color: var(--text); font-family: var(--font-body); }
+
+  .site[data-theme="natura"] { --bg:#f1efe6; --surface:#fbfaf4; --text:#37402f; --muted:#6c7560; --accent:#74855f; --accent-dark:#566443;
+    --hero-bg:#e6e6d4; --hero-text:#37402f; --line:#dfe0cd; --font-head:'Cormorant Garamond',serif; --font-body:'Montserrat',sans-serif; --radius:12px; }
+
+  .site[data-theme="nowoczesny"] { --bg:#ffffff; --surface:#ffffff; --text:#1c1a1d; --muted:#8a8590; --accent:#cf7e8e; --accent-dark:#a85a6b;
+    --hero-bg:#f8eef1; --hero-text:#2a2230; --line:#efeaec; --font-head:'Poppins',sans-serif; --font-body:'Poppins',sans-serif; --radius:20px; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+  .site h1, .site h2, .site h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.15; }
+
+  .nav { display: flex; align-items: center; gap: 24px; padding: 20px 28px; max-width: 1080px; margin: 0 auto; }
+  .brand { font-family: var(--font-head); font-size: 24px; letter-spacing: .14em; color: var(--text); }
+  .nav .links { display: flex; gap: 22px; margin-left: auto; }
+  .nav .links a { text-decoration: none; color: var(--text); font-size: 14px; opacity: .8; }
+  .nav .links a:hover { opacity: 1; color: var(--accent-dark); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; border: none;
+    padding: 12px 22px; border-radius: var(--radius); font-family: var(--font-body); font-size: 14px; cursor: pointer; text-decoration: none; }
+  .btn:hover { background: var(--accent-dark); }
+  .btn.ghost { background: transparent; color: var(--accent-dark); border: 1px solid var(--accent); }
+
+  .hero { background: var(--hero-bg); color: var(--hero-text); }
+  .hero .wrap { padding-top: 92px; padding-bottom: 92px; text-align: center; }
+  .hero .kicker { letter-spacing: .28em; font-size: 12px; text-transform: uppercase; opacity: .7; }
+  .hero h1 { font-size: 54px; margin: 18px 0 16px; }
+  .hero p { font-size: 18px; opacity: .82; max-width: 540px; margin: 0 auto 30px; line-height: 1.6; }
+
+  .section { padding: 76px 0; }
+  .section.alt { background: var(--surface); }
+  .eyebrow { color: var(--accent-dark); letter-spacing: .2em; text-transform: uppercase; font-size: 12px; text-align: center; }
+  .section h2 { font-size: 36px; text-align: center; margin: 12px 0 8px; }
+  .lead { text-align: center; color: var(--muted); max-width: 600px; margin: 0 auto 44px; line-height: 1.7; font-size: 15px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 22px; }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 24px; text-align: center; }
+  .site.alt .card { background: var(--surface); }
+  .card .ic { font-size: 34px; color: var(--accent); }
+  .card h3 { font-size: 20px; margin: 14px 0 8px; }
+  .card p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+  .price { max-width: 640px; margin: 0 auto; }
+  .price .row { display: flex; align-items: baseline; justify-content: space-between; padding: 16px 4px; border-bottom: 1px dashed var(--line); }
+  .price .row .n { font-size: 16px; }
+  .price .row .d { flex: 1; margin: 0 14px; border-bottom: 1px dotted var(--line); transform: translateY(-4px); }
+  .price .row .p { font-size: 16px; color: var(--accent-dark); font-weight: 600; white-space: nowrap; }
+  .price .disclaimer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 18px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 14px; }
+  .ph { background: var(--line); border-radius: var(--radius); aspect-ratio: 4/3; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; color: var(--muted); gap: 6px; }
+  .ph i { font-size: 28px; }
+  .ph span { font-size: 12px; letter-spacing: .08em; }
+
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: stretch; }
+  .contact .info p { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 15px; }
+  .contact .info i { color: var(--accent); font-size: 20px; width: 22px; }
+  .contact .map { min-height: 240px; }
+
+  .foot { background: var(--hero-bg); color: var(--hero-text); text-align: center; padding: 40px 0; }
+  .foot .brand { color: var(--hero-text); display: block; margin-bottom: 8px; }
+  .foot small { opacity: .6; font-size: 12px; }
+
+  @media (max-width: 720px) {
+    .hero h1 { font-size: 38px; } .nav .links { display: none; } .contact { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="switcher">
+  <span class="lab">Wybierz styl:</span>
+  <button data-theme="elegancja" class="active">Elegancja</button>
+  <button data-theme="natura">Natura</button>
+  <button data-theme="nowoczesny">Nowoczesny</button>
+  <span class="spacer"></span>
+  <span class="note">Makieta poglądowa — treści i zdjęcia przykładowe</span>
+</div>
+
+<div class="site" data-theme="elegancja" id="site">
+
+  <nav class="nav">
+    <span class="brand">ZJAWISKOWO</span>
+    <span class="links">
+      <a href="#">Start</a><a href="#osalonie">O salonie</a><a href="#zabiegi">Zabiegi</a><a href="#cennik">Cennik</a><a href="#kontakt">Kontakt</a>
+    </span>
+    <a href="#kontakt" class="btn">Umów wizytę</a>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">Salon kosmetyczny &middot; Krzeszowice</div>
+      <h1>Pielęgnacja, która<br>podkreśla Twoje piękno</h1>
+      <p>Profesjonalne zabiegi na twarz i ciało w kameralnej atmosferze. Zadbaj o siebie w salonie ZJAWISKOWO.</p>
+      <a href="tel:517899229" class="btn"><i class="ti ti-phone"></i> Umów się: 517 899 229</a>
+    </div>
+  </header>
+
+  <section class="section" id="zabiegi">
+    <div class="wrap">
+      <div class="eyebrow">Nasza oferta</div>
+      <h2>Zabiegi</h2>
+      <p class="lead">Wybrane zabiegi, które wykonujemy w salonie. Pełna lista i ceny w cenniku poniżej.</p>
+      <div class="grid">
+        <div class="card"><i class="ti ti-sparkles ic"></i><h3>Pielęgnacja twarzy</h3><p>Oczyszczanie, nawilżanie i zabiegi dopasowane do potrzeb skóry.</p></div>
+        <div class="card"><i class="ti ti-eye ic"></i><h3>Brwi i rzęsy</h3><p>Stylizacja, henna pudrowa, laminacja rzęs i regulacja.</p></div>
+        <div class="card"><i class="ti ti-hand-finger ic"></i><h3>Manicure i pedicure</h3><p>Manicure hybrydowy, pielęgnacja dłoni i stóp.</p></div>
+        <div class="card"><i class="ti ti-droplet ic"></i><h3>Depilacja</h3><p>Depilacja woskiem twarzy i ciała, gładkość na długo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="osalonie">
+    <div class="wrap" style="max-width:760px; text-align:center;">
+      <div class="eyebrow">O salonie</div>
+      <h2>Miejsce stworzone dla Ciebie</h2>
+      <p class="lead" style="margin-bottom:0;">ZJAWISKOWO to kameralny salon kosmetyczny w Krzeszowicach, w którym łączymy profesjonalizm z indywidualnym podejściem. Dbamy o to, by każda wizyta była chwilą relaksu i realnej troski o Twoją skórę. (Tekst przykładowy — do uzupełnienia.)</p>
+    </div>
+  </section>
+
+  <section class="section" id="cennik">
+    <div class="wrap">
+      <div class="eyebrow">Cennik</div>
+      <h2>Cennik usług</h2>
+      <p class="lead">Przejrzysty cennik najpopularniejszych zabiegów.</p>
+      <div class="price">
+        <div class="row"><span class="n">Oczyszczanie wodorowe twarzy</span><span class="d"></span><span class="p">180 zł</span></div>
+        <div class="row"><span class="n">Mikrodermabrazja</span><span class="d"></span><span class="p">150 zł</span></div>
+        <div class="row"><span class="n">Stylizacja brwi + henna pudrowa</span><span class="d"></span><span class="p">70 zł</span></div>
+        <div class="row"><span class="n">Laminacja rzęs</span><span class="d"></span><span class="p">130 zł</span></div>
+        <div class="row"><span class="n">Manicure hybrydowy</span><span class="d"></span><span class="p">100 zł</span></div>
+        <div class="row"><span class="n">Depilacja woskiem — całe nogi</span><span class="d"></span><span class="p">120 zł</span></div>
+        <p class="disclaimer">Ceny przykładowe, do podmiany na właściwy cennik salonu.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="eyebrow">Galeria</div>
+      <h2>Nasz salon</h2>
+      <p class="lead">Zdjęcia wnętrza i efektów zabiegów.</p>
+      <div class="gallery">
+        <div class="ph"><i class="ti ti-photo"></i><span>zdjęcie</span></div>
+        <div class="ph"><i class="ti ti-photo"></i><span>zdjęcie</span></div>
+        <div class="ph"><i class="ti ti-photo"></i><span>zdjęcie</span></div>
+        <div class="ph"><i class="ti ti-photo"></i><span>zdjęcie</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kontakt">
+    <div class="wrap">
+      <div class="eyebrow">Kontakt</div>
+      <h2>Umów wizytę</h2>
+      <p class="lead">Zadzwoń lub odwiedź nas w Krzeszowicach.</p>
+      <div class="contact">
+        <div class="info">
+          <p><i class="ti ti-map-pin"></i> Krzeszowice (adres przykładowy)</p>
+          <p><i class="ti ti-phone"></i> 517 899 229</p>
+          <p><i class="ti ti-clock"></i> Pon–Pt 9:00–19:00, Sob 9:00–14:00 (przykładowo)</p>
+          <p><i class="ti ti-brand-facebook"></i> Salon ZJAWISKOWO na Facebooku</p>
+          <a href="tel:517899229" class="btn" style="margin-top:6px;"><i class="ti ti-phone"></i> Zadzwoń teraz</a>
+        </div>
+        <div class="ph map"><i class="ti ti-map-2"></i><span>mapa Google</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span class="brand">ZJAWISKOWO</span>
+    <small>Salon kosmetyczny &middot; Krzeszowice &middot; makieta poglądowa</small>
+  </footer>
+
+</div>
+
+<script>
+  var site = document.getElementById('site');
+  var btns = document.querySelectorAll('.switcher button');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      site.setAttribute('data-theme', b.getAttribute('data-theme'));
+      btns.forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>

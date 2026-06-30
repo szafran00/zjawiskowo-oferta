@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oferta ZJAWISKOWO — Episteme AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+.doc{--cream:#f7f1ea;--paper:#fffdfa;--ink:#2c2722;--soft:#7a6f64;--line:#e7ddd1;--accent:oklch(0.6 0.085 40);--accent-soft:oklch(0.94 0.022 55);background:var(--cream);color:var(--ink);font-family:'Jost',system-ui,sans-serif;font-weight:300;line-height:1.65;font-size:15px;-webkit-font-smoothing:antialiased;padding:40px 0}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.page{width:820px;margin:0 auto;background:var(--paper);box-shadow:0 1px 60px rgba(60,45,30,0.08)}
+.eyebrow{font-size:11px;letter-spacing:0.32em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.eyebrow-soft{font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--soft);font-weight:400}
+.cover{padding:88px 72px 72px;border-bottom:1px solid var(--line)}
+.cover h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:60px;line-height:1.02;margin:18px 0 0;letter-spacing:-0.01em}
+.cover h1 em{font-style:italic;color:var(--accent)}
+.cover-sub{font-size:17px;color:var(--soft);margin-top:22px;max-width:460px;font-weight:300}
+.cover-meta{display:flex;gap:60px;margin-top:60px;flex-wrap:wrap}
+.cm-label{font-size:10.5px;letter-spacing:0.26em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.cm-val{font-size:16px;color:var(--ink);font-weight:400}
+.cm-val .serif{font-size:21px}
+.parties{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.party{padding:40px 72px}
+.party+.party{border-left:1px solid var(--line)}
+.party .role{font-size:10.5px;letter-spacing:0.26em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:16px}
+.party .pname{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:500;line-height:1.15}
+.party .porg{font-size:14px;color:#473f37;margin-top:3px}
+.party .prow{font-size:13.5px;color:var(--soft);margin-top:11px;line-height:1.55}
+.section{padding:56px 72px}
+.section+.section{border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px}
+.sec-num{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--accent);min-width:24px}
+.sec-title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:33px;margin:0;line-height:1.05}
+.sec-sub{font-size:14px;color:var(--soft);margin:0 0 26px 42px;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:16px}
+.lead{font-size:17px;line-height:1.74;color:#473f37;font-weight:300;max-width:670px;margin-top:18px}
+.lead+.lead{margin-top:16px}
+.pages-list{margin-top:24px}
+.pg{display:flex;gap:22px;padding:20px 0;border-top:1px solid var(--line)}
+.pg:last-child{border-bottom:1px solid var(--line)}
+.pg-num{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--accent);min-width:34px}
+.pg-name{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:500;min-width:172px;line-height:1.2}
+.pg-desc{font-size:14px;color:var(--soft);line-height:1.6;flex:1;padding-top:3px}
+.sub-label{font-size:10.5px;letter-spacing:0.24em;text-transform:uppercase;color:var(--soft);font-weight:500;margin:38px 0 4px}
+.flist{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:8px}
+.fi{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+.fi .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:7px;flex-shrink:0}
+.fi b{font-weight:500;font-size:14.5px;color:var(--ink)}
+.fi span{display:block;font-size:13px;color:var(--soft);line-height:1.5;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;margin-top:24px}
+.feat{padding-top:20px;border-top:1px solid var(--line);position:relative}
+.feat h4{font-family:'Jost',sans-serif;font-weight:500;font-size:15px;margin:0 0 6px;letter-spacing:0.01em;display:flex;align-items:center;gap:10px}
+.feat p{margin:0;font-size:14px;color:var(--soft);line-height:1.6}
+.tag{font-size:9.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:20px;padding:2px 8px;font-weight:500}
+.deliver{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;margin-top:24px}
+.di{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.di .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:8px;flex-shrink:0}
+.di span{font-size:14.5px;color:#473f37;line-height:1.55}
+.price{padding:58px 72px;background:linear-gradient(180deg,#fbf6f0,#f7efe6)}
+.ptable{width:100%;border-collapse:collapse;margin-top:24px}
+.ptable th{text-align:left;font-family:'Jost',sans-serif;font-weight:500;font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--soft);padding:0 0 16px;border-bottom:1px solid var(--accent)}
+.ptable th.r,.ptable td.r{text-align:right}
+.ptable td{padding:15px 0;border-bottom:1px solid var(--line);font-size:15.5px;color:#3a342d;vertical-align:top}
+.ptable td.r{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:400}
+.incl{color:var(--accent);font-style:italic;font-family:'Cormorant Garamond',serif;font-size:18px}
+.ptable tr.total td{border-bottom:none;padding-top:26px;font-family:'Cormorant Garamond',serif}
+.ptable tr.total .lbl{font-size:25px;font-weight:500}
+.ptable tr.total .amt{font-size:30px;font-weight:600;color:var(--accent)}
+.note{font-size:13px;color:var(--soft);margin-top:18px;line-height:1.6;max-width:620px}
+.ul{margin-top:22px;display:flex;flex-direction:column}
+.uli{display:flex;gap:15px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.uli:first-child{border-top:1px solid var(--line)}
+.uli .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:8px;flex-shrink:0}
+.uli p{margin:0;font-size:14.5px;color:#473f37;line-height:1.6}
+.uli p b{font-weight:500;color:var(--ink)}
+.uli.minus .dot{width:9px;height:1px;border-radius:0;background:var(--soft);margin-top:11px;opacity:.7}
+.terms-row{display:flex;gap:22px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.terms-row:first-of-type{border-top:1px solid var(--line);margin-top:24px}
+.terms-k{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;min-width:150px;color:var(--accent)}
+.terms-v{font-size:14.5px;color:#473f37;line-height:1.6;flex:1}
+.cta{padding:62px 72px;background:oklch(0.82 0.03 75);border-top:1px solid oklch(0.7 0.04 70)}
+.cta h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:34px;margin:14px 0 0;line-height:1.1;max-width:560px}
+.cta p{font-size:16px;color:#473f37;margin-top:18px;max-width:560px;line-height:1.7}
+.cta .big{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:var(--accent)}
+.footer{padding:54px 72px;background:var(--ink);color:#e9e0d4}
+.footer .role{font-size:10.5px;letter-spacing:0.28em;text-transform:uppercase;color:oklch(0.76 0.07 50);font-weight:500;margin-bottom:14px}
+.footer .fname{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;color:#fff;line-height:1.1}
+.footer .forg{font-size:13px;letter-spacing:0.06em;color:#b9ac9c;margin-top:5px}
+.fcontact{display:flex;gap:48px;margin-top:30px;flex-wrap:wrap}
+.fc-label{font-size:9.5px;letter-spacing:0.2em;text-transform:uppercase;color:#8c8275;margin-bottom:6px}
+.fc-val{font-size:14px;color:#e9e0d4;line-height:1.5}
+
+/* --- layout + print baseline --- */
+html,body{margin:0}
+@media print{
+  @page{margin:0.5cm}
+  body{background:var(--cream)}
+  .doc{padding:0}
+  .page{box-shadow:none;width:100%}
+  *,*::before,*::after{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .section,.parties,.cover,.price,.cta,.footer{break-inside:avoid}
+  figure,table,.pg,.fi,.di,.uli,.feat,.terms-row{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="doc"><div class="page"><div class="cover"><div class="eyebrow">Oferta przygotowania strony internetowej</div><h1>Salon Kosmetyczny<br><em>Zjawiskowo</em></h1><p class="cover-sub">Przejrzysta strona wizytówkowa, która porządkuje odbiór salonu, prezentuje zabiegi i ceny oraz ułatwia kontakt i umówienie wizyty.</p><div class="cover-meta"><div><div class="cm-label">Lokalizacja</div><div class="cm-val">Krzeszowice</div></div><div><div class="cm-label">Oferta ważna</div><div class="cm-val">1 lipca – 30 sierpnia 2026</div></div></div></div><div class="parties"><div class="party"><div class="role">Wykonawca</div><div class="pname">Franciszek Kołpanowicz</div><div class="porg">Episteme AI</div><div class="prow">ul. Długa 8/44, 32-065 Krzeszowice<br>NIP 5130227242 · REGON 386974830</div><div class="prow">franciszek.kolpanowicz@episteme-ai.pl<br>+48 518 148 001</div></div><div class="party"><div class="role">Klient</div><div class="pname">Marta Pikul</div><div class="porg">Salon Kosmetyczny ZJAWISKOWO</div><div class="prow">Krzeszowice<br>tel. 517 899 229</div></div></div><div class="section"><div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">Cel projektu</h2></div><p class="lead">Dziś klientka trafia do salonu wyłącznie przez wizytówkę Google oraz prosty profil na Facebooku, z którego właścicielka nie jest zadowolona. Brakuje miejsca, które spójnie przedstawia salon i jego ofertę.</p><p class="lead">Nowa strona ma uporządkować pierwsze wrażenie, w czytelny sposób zaprezentować zabiegi i ceny oraz ułatwić kontakt i rezerwację wizyty — ze szczególną dbałością o wygodę na telefonie, skąd przychodzi większość ruchu salonu.</p></div><div class="section"><div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Zakres strony</h2></div><p class="sec-sub">Pakiet podstawowy — strona z pięcioma zakładkami.</p><div class="pages-list"><div class="pg"><span class="pg-num">01</span><span class="pg-name">Strona główna</span><span class="pg-desc">Pierwsze wrażenie, krótka prezentacja salonu, wyróżnione zabiegi oraz wyraźny przycisk kontaktu i telefonu.</span></div><div class="pg"><span class="pg-num">02</span><span class="pg-name">O salonie</span><span class="pg-desc">Opis miejsca, podejście do klientek, kwalifikacje i atmosfera, którą tworzy salon.</span></div><div class="pg"><span class="pg-num">03</span><span class="pg-name">Zabiegi</span><span class="pg-desc">Lista i opis oferowanych usług kosmetycznych w przejrzystym układzie.</span></div><div class="pg"><span class="pg-num">04</span><span class="pg-name">Cennik</span><span class="pg-desc">Czytelna tabela usług z cenami — kluczowy element dla klientek odwiedzających stronę.</span></div><div class="pg"><span class="pg-num">05</span><span class="pg-name">Kontakt</span><span class="pg-desc">Adres, mapa Google, godziny otwarcia, telefon oraz formularz kontaktowy.</span></div></div><div class="sub-label">W cenie pakietu</div><div class="flist"><div class="fi"><span class="dot"></span><div><b>Formularz kontaktowy</b><span>Szybki kontakt i zapytanie o wizytę bez wychodzenia ze strony.</span></div></div><div class="fi"><span class="dot"></span><div><b>Galeria zdjęć</b><span>Wnętrze salonu oraz efekty zabiegów.</span></div></div><div class="fi"><span class="dot"></span><div><b>Integracja z Google</b><span>Mapa dojazdu i opinie, plus odnośniki do Facebooka i Instagrama.</span></div></div><div class="fi"><span class="dot"></span><div><b>Wersja responsywna</b><span>Poprawne działanie na telefonie, skąd przychodzi większość ruchu.</span></div></div><div class="fi"><span class="dot"></span><div><b>Uporządkowanie profilu Facebook</b><span>Cennik i podstawowe informacje spójne ze stroną.</span></div></div><div class="fi"><span class="dot"></span><div><b>Certyfikat SSL</b><span>Kłódka w przeglądarce i bezpieczne, szyfrowane połączenie.</span></div></div></div></div><div class="section"><div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Uruchomienie</h2></div><p class="sec-sub">Uruchomienie strony oraz instalacja certyfikatu SSL — w cenie. Hosting i domena obejmują pierwszy rok.</p><div class="grid2"><div class="feat"><h4>Konfiguracja i publikacja <span class="tag">w cenie</span></h4><p>Pełne uruchomienie strony, gotowe do działania od pierwszego dnia.</p></div><div class="feat"><h4>Instalacja SSL <span class="tag">w cenie</span></h4><p>Certyfikat i bezpieczne, szyfrowane połączenie dla odwiedzających.</p></div><div class="feat"><h4>Hosting — pierwszy rok <span class="tag">w cenie</span></h4><p>Hosting wraz z konfiguracją, w pełni przygotowany na pierwszy rok działania.</p></div><div class="feat"><h4>Domena — pierwszy rok <span class="tag">w cenie</span></h4><p>Rejestracja i konfiguracja domeny salonu na pierwszy rok.</p></div></div></div><div class="section"><div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Co dostarcza klientka</h2></div><div class="deliver"><div class="di"><span class="dot"></span><span>Aktualny cennik usług</span></div><div class="di"><span class="dot"></span><span>Logo (jeśli istnieje) oraz zdjęcia salonu i efektów zabiegów</span></div><div class="di"><span class="dot"></span><span>Krótki opis salonu i oferty — pomożemy go zredagować</span></div><div class="di"><span class="dot"></span><span>Dostęp do profilu Google i Facebook (jeśli potrzebny do integracji)</span></div></div></div><div class="price"><div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Wycena</h2></div><table class="ptable"><thead><tr><th>Pozycja</th><th class="r">Cena</th></tr></thead><tbody><tr><td>Strona z 5 zakładkami</td><td class="r">1 100,00 zł</td></tr><tr><td>Galeria zdjęć</td><td class="r">200,00 zł</td></tr><tr><td>Podstrona Cennik (tabela usług)</td><td class="r">150,00 zł</td></tr><tr><td>Integracja Google (mapa, opinie) + odnośniki social</td><td class="r">150,00 zł</td></tr><tr><td>Hosting z konfiguracją (pierwszy rok)</td><td class="r">250,00 zł</td></tr><tr><td>Domena z konfiguracją (pierwszy rok)</td><td class="r">50,00 zł</td></tr><tr><td>Formularz kontaktowy</td><td class="r"><span class="incl">w cenie</span></td></tr><tr><td>Certyfikat SSL</td><td class="r"><span class="incl">w cenie</span></td></tr><tr><td>Uruchomienie strony</td><td class="r"><span class="incl">w cenie</span></td></tr><tr><td>Aktualizacja strony firmowej na Facebook</td><td class="r"><span class="incl">w cenie</span></td></tr><tr class="total"><td class="lbl">Razem</td><td class="r amt">1 900,00 zł</td></tr></tbody></table><p class="note">Ceny są cenami ostatecznymi (zwolnienie z VAT na podstawie art. 113 ust. 1 i 9 ustawy o VAT).</p></div><div class="section"><div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title">Utrzymanie strony www po pierwszym roku</h2></div><p class="lead">Pierwszy rok hostingu i domeny jest wliczony w cenie. W kolejnych latach utrzymaniem strony (hosting oraz odnowienie domeny) zajmuje się polecany zewnętrzny dostawca, niezależnie od wykonawcy. Orientacyjny koszt rynkowy utrzymania prostej strony firmowej to około 300–600 zł rocznie.</p></div><div class="section"><div class="sec-head"><span class="sec-num">07</span><h2 class="sec-title">Warunki współpracy</h2></div><div class="ul"><div class="uli"><span class="dot"></span><p><b>Płatność.</b> 50% zaliczki przy akceptacji oferty, 50% przed uruchomieniem strony (przed publikacją na żywo).</p></div><div class="uli"><span class="dot"></span><p><b>Poprawki.</b> W cenie dwie rundy poprawek elementów niefunkcjonalnych (estetyka, kolory, układ, drobne korekty treści) w ramach zakresu oferty. Zmiany rozszerzające zakres (nowe podstrony, funkcje, integracje) wyceniane są osobno przed realizacją.</p></div><div class="uli"><span class="dot"></span><p><b>Terminy.</b> Liczone od dostarczenia przez salon kompletu treści, zdjęć i cennika.</p></div><div class="uli"><span class="dot"></span><p><b>Własność.</b> Domena i konto hostingu rejestrowane są na salon. Po pełnej zapłacie strona i jej treści są własnością salonu.</p></div><div class="uli"><span class="dot"></span><p><b>Gwarancja.</b> 30-dniowa gwarancja na bezpłatne usunięcie błędów technicznych powstałych po naszej stronie.</p></div><div class="uli"><span class="dot"></span><p><b>Dane i RODO.</b> Przygotowujemy podstawową politykę prywatności i informację o plikach cookies; administratorem danych z formularza pozostaje salon.</p></div><div class="uli"><span class="dot"></span><p><b>Ważność.</b> Oferta ważna 2 miesiące, od 1 lipca do 30 sierpnia 2026.</p></div></div></div><div class="section"><div class="sec-head"><span class="sec-num">08</span><h2 class="sec-title">Czego oferta nie obejmuje</h2></div><div class="ul"><div class="uli minus"><span class="dot"></span><p>Profesjonalnej sesji zdjęciowej ani zakupu zdjęć licencjonowanych (możliwe jako opcja).</p></div><div class="uli minus"><span class="dot"></span><p>Profesjonalnego copywritingu i tłumaczeń na języki obce.</p></div><div class="uli minus"><span class="dot"></span><p>Sklepu internetowego i płatności online.</p></div><div class="uli minus"><span class="dot"></span><p>Prowadzenia profili w mediach społecznościowych i kampanii reklamowych.</p></div><div class="uli minus"><span class="dot"></span><p>Pozycjonowania SEO poza podstawową, poprawną konfiguracją strony.</p></div></div></div><div class="section"><div class="sec-head"><span class="sec-num">09</span><h2 class="sec-title">Termin realizacji</h2></div><p class="lead">Strona ZJAWISKOWO — do <b>3 tygodni</b> od akceptacji oferty i dostarczenia kompletu treści oraz zdjęć.</p></div><div class="cta"><div class="eyebrow">Następny krok</div><h3>Porozmawiajmy i dopracujmy szczegóły.</h3><p>Krótka rozmowa telefoniczna pod numerem <span class="big">518 148 001</span> w celu doprecyzowania zakresu, liczby zabiegów w cenniku i terminu — następnie prześlemy ostateczną ofertę.</p></div><div class="footer"><div class="role">Wykonawca</div><div class="fname">Franciszek Kołpanowicz</div><div class="forg">Episteme AI</div><div class="fcontact"><div><div class="fc-label">Adres</div><div class="fc-val">ul. Długa 8/44<br>32-065 Krzeszowice</div></div><div><div class="fc-label">Identyfikacja</div><div class="fc-val">NIP 5130227242<br>REGON 386974830</div></div><div><div class="fc-label">Kontakt</div><div class="fc-val">franciszek.kolpanowicz@episteme-ai.pl<br>+48 518 148 001</div></div></div></div></div></div>
+</body>
+</html>
